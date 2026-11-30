@@ -5,4 +5,8 @@
 
 find_package(Sofa.Component.LinearSolver.Direct QUIET REQUIRED)
 
+if(NOT TARGET Sofa.Metis)
+    include("${CMAKE_CURRENT_LIST_DIR}/Sofa.MetisTargets.cmake")
+endif()
+
 check_required_components(Sofa.Metis)
